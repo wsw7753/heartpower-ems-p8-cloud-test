@@ -1,0 +1,1071 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "marathon_ems_tracker_test": {
+      "eventPublicState": {
+        ".read": "auth != null",
+        ".write": "(auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')",
+        "activeEvent": {
+          ".validate": "newData.hasChildren(['eventId','name','date','active','status']) && newData.child('eventId').isString() && newData.child('name').isString() && newData.child('date').isString() && newData.child('active').isBoolean() && newData.child('status').isString() && !newData.child('passcodeHash').exists()",
+          "$other": {
+            ".validate": false
+          },
+          "eventId": {
+            ".validate": "newData.isString()"
+          },
+          "id": {
+            ".validate": "newData.isString()"
+          },
+          "name": {
+            ".validate": "newData.isString()"
+          },
+          "date": {
+            ".validate": "newData.isString()"
+          },
+          "active": {
+            ".validate": "newData.isBoolean()"
+          },
+          "status": {
+            ".validate": "newData.isString()"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "resumedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "pausedAt": {
+            ".validate": "newData.isNumber()"
+          }
+        },
+        "caseCreationPaused": {
+          ".validate": "newData.isBoolean()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      "publicSettings": {
+        ".read": "auth != null",
+        ".write": "(auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')",
+        "enrollmentOpen": {
+          ".validate": "newData.isBoolean()"
+        },
+        "boardEnabled": {
+          ".validate": "newData.isBoolean()"
+        },
+        "boardMaskSensitive": {
+          ".validate": "newData.isBoolean()"
+        },
+        "caseCreationPaused": {
+          ".validate": "newData.isBoolean()"
+        },
+        "emergencyAuthorization": {
+          ".validate": "!newData.exists() || newData.hasChildren(['callsigns'])",
+          "callsigns": {
+            "$unitId": {
+              ".validate": "!newData.exists() || newData.hasChildren(['enabled','callsign','unitId','uid','updatedAt','updatedBy'])",
+              "enabled": {
+                ".validate": "newData.isBoolean()"
+              },
+              "callsign": {
+                ".validate": "newData.isString()"
+              },
+              "unitId": {
+                ".validate": "newData.isString() && newData.val() == $unitId"
+              },
+              "uid": {
+                ".validate": "newData.isString()"
+              },
+              "updatedAt": {
+                ".validate": "newData.isNumber()"
+              },
+              "updatedBy": {
+                ".validate": "newData.isString()"
+              },
+              "closedAt": {
+                ".validate": "!newData.exists() || newData.isNumber()"
+              },
+              "closedBy": {
+                ".validate": "!newData.exists() || newData.isString()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      "systemSettings": {
+        ".read": "(auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')",
+        ".write": "(auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')"
+      },
+      "events": {
+        "$eventId": {
+          ".read": "(auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')",
+          ".write": "(auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')"
+        }
+      },
+      "staffAccessRequests": {
+        "$uid": {
+          ".read": "(auth != null && auth.uid == $uid) || ((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+          ".write": "(auth != null && auth.uid == $uid && root.child('marathon_ems_tracker_test/publicSettings/enrollmentOpen').val() == true && newData.child('uid').val() == auth.uid && newData.child('status').val() == 'PENDING' && newData.child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val() && newData.child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && newData.child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && (!data.exists() || data.child('status').val() != 'APPROVED'))",
+          ".validate": "newData.hasChildren(['uid','requestId','callsign','unitId','eventId','eventName','eventDate','status','requestedAt']) && newData.child('uid').val() == $uid && newData.child('status').isString()",
+          "$other": {
+            ".validate": false
+          },
+          "uid": {
+            ".validate": "newData.isString()"
+          },
+          "requestId": {
+            ".validate": "newData.isString()"
+          },
+          "currentRequestId": {
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "callsign": {
+            ".validate": "newData.isString()"
+          },
+          "unitId": {
+            ".validate": "newData.isString()"
+          },
+          "personName": {
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "eventName": {
+            ".validate": "newData.isString()"
+          },
+          "eventDate": {
+            ".validate": "newData.isString()"
+          },
+          "eventId": {
+            ".validate": "newData.isString()"
+          },
+          "deviceId": {
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "status": {
+            ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) && newData.exists()",
+            ".validate": "newData.isString()"
+          },
+          "requestedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "reviewedAt": {
+            ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) && newData.exists()",
+            ".validate": "!newData.exists() || newData.isNumber()"
+          },
+          "reviewedBy": {
+            ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) && newData.exists()",
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "approvedAt": {
+            ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) && newData.exists()",
+            ".validate": "!newData.exists() || newData.isNumber()"
+          },
+          "approvedBy": {
+            ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) && newData.exists()",
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "expiresAt": {
+            ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) && newData.exists()",
+            ".validate": "!newData.exists() || newData.isNumber()"
+          }
+        },
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))"
+      },
+      "staffAccessRequestHistory": {
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+        "$uid": {
+          ".read": "(auth != null && auth.uid == $uid) || (((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')))",
+          "$requestId": {
+            ".write": "(auth != null && auth.uid == $uid && !data.exists() && newData.child('uid').val() == auth.uid && newData.child('status').val() == 'PENDING' && root.child('marathon_ems_tracker_test/publicSettings/enrollmentOpen').val() == true && newData.child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val() && newData.child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && newData.child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE') || (((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) && newData.exists())",
+            ".validate": "newData.hasChildren(['uid','requestId','callsign','unitId','eventId','eventName','eventDate','status','requestedAt']) && newData.child('uid').val() == $uid && newData.child('status').isString()",
+            "$other": {
+              ".validate": false
+            },
+            "uid": {
+              ".validate": "newData.isString()"
+            },
+            "requestId": {
+              ".validate": "newData.isString()"
+            },
+            "callsign": {
+              ".validate": "newData.isString()"
+            },
+            "unitId": {
+              ".validate": "newData.isString()"
+            },
+            "personName": {
+              ".validate": "!newData.exists() || newData.isString()"
+            },
+            "eventId": {
+              ".validate": "newData.isString()"
+            },
+            "eventName": {
+              ".validate": "newData.isString()"
+            },
+            "eventDate": {
+              ".validate": "newData.isString()"
+            },
+            "deviceId": {
+              ".validate": "!newData.exists() || newData.isString()"
+            },
+            "status": {
+              ".validate": "newData.isString() && (newData.val() == 'PENDING' || newData.val() == 'APPROVED' || newData.val() == 'DENIED' || newData.val() == 'REVOKED')"
+            },
+            "requestedAt": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        }
+      },
+      "staffAuthorizations": {
+        "$uid": {
+          ".read": "(auth != null && auth.uid == $uid) || ((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+          ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) && newData.exists()",
+          ".validate": "!newData.exists() || (newData.hasChildren(['uid','callsign','unitId','eventId','eventName','eventDate','status','expiresAt']) && newData.child('uid').val() == $uid && newData.child('status').isString() && newData.child('expiresAt').isNumber())",
+          "$other": {
+            ".validate": false
+          },
+          "callsign": {
+            ".validate": "newData.isString()"
+          },
+          "unitId": {
+            ".validate": "newData.isString()"
+          },
+          "personName": {
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "eventName": {
+            ".validate": "newData.isString()"
+          },
+          "eventDate": {
+            ".validate": "newData.isString()"
+          },
+          "eventId": {
+            ".validate": "newData.isString()"
+          },
+          "deviceId": {
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "approvedAt": {
+            ".validate": "!newData.exists() || newData.isNumber()"
+          },
+          "approvedBy": {
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "revokedAt": {
+            ".validate": "!newData.exists() || newData.isNumber()"
+          },
+          "revokedBy": {
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "expiresAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "status": {
+            ".validate": "newData.isString()"
+          },
+          "uid": {
+            ".validate": "newData.isString() && newData.val() == $uid"
+          },
+          "authorizationType": {
+            ".validate": "!newData.exists() || newData.val() == 'EMERGENCY' || newData.val() == 'STANDARD'"
+          }
+        },
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))"
+      },
+      "rosterPublic": {
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+        ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+        "$unitId": {
+          ".validate": "newData.hasChildren(['callsign']) && newData.child('callsign').isString()",
+          "callsign": {
+            ".validate": "newData.isString()"
+          },
+          "displayName": {
+            ".validate": "(!newData.exists() || newData.isString())"
+          },
+          "unitType": {
+            ".validate": "(!newData.exists() || newData.isString())"
+          },
+          "active": {
+            ".validate": "newData.isBoolean()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "unitPublicState": {
+        ".read": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val()) || (auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) || (auth != null && auth.token.email == 'board-login@heartpower-ems-p8-test.firebaseapp.com')",
+        "$unitId": {
+          ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+          "status": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)",
+            ".validate": "newData.isString()"
+          },
+          "online": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)",
+            ".validate": "newData.isBoolean()"
+          },
+          "lat": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)",
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "lng": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)",
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "accuracy": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)",
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "lastSeen": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)",
+            ".validate": "newData.isNumber()"
+          },
+          "lastReportTime": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)",
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "activeCasePublicId": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)",
+            ".validate": "(!newData.exists() || newData.isString())"
+          },
+          "callsign": {
+            ".validate": "newData.isString()"
+          },
+          "unitType": {
+            ".validate": "newData.isString()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "unitPrivate": {
+        "$unitId": {
+          ".read": "(((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId && data.child('uid').val() == auth.uid) || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+          ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+          "uid": {
+            ".validate": "newData.isString()"
+          },
+          "personName": {
+            ".validate": "(!newData.exists() || newData.isString())"
+          },
+          "deviceId": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)",
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "notes": {
+            ".validate": "(!newData.exists() || newData.isString())"
+          },
+          "$other": {
+            ".validate": false
+          },
+          "lastNote": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/eventId').val()) && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)",
+            ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 2000)",
+            ".read": "(auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)"
+          },
+          "selectedCaseId": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/eventId').val()) && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)",
+            ".validate": "!newData.exists() || newData.isString()",
+            ".read": "(auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)"
+          },
+          "legacyFields": {
+            ".validate": "newData.hasChildren()",
+            "$other": {
+              ".validate": true
+            }
+          }
+        },
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))"
+      },
+      "unitControl": {
+        "$unitId": {
+          ".read": "(((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))) || ((auth != null && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/eventId').val()) && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)",
+          ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) && newData.exists()"
+        },
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))"
+      },
+      "casePublicState": {
+        ".read": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val()) || (auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) || (auth != null && auth.token.email == 'board-login@heartpower-ems-p8-test.firebaseapp.com')",
+        "$caseId": {
+          ".write": "(((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) && newData.exists()) || ((auth != null && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/eventId').val()) && root.child('marathon_ems_tracker_test/publicSettings/caseCreationPaused').val() != true && !data.exists() && newData.exists() && newData.child('createdByUnitId').val() == root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('unitId').val())",
+          "status": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "newData.isString()"
+          },
+          "lat": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "lng": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "updatedAt": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "newData.isNumber()"
+          },
+          "caseCode": {
+            ".validate": "newData.isString()"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "createdBy": {
+            ".validate": "newData.isString()"
+          },
+          "assignmentCount": {
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "$other": {
+            ".validate": false
+          },
+          "mergedIntoCaseId": {
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "isFalseAlarm": {
+            ".validate": "!newData.exists() || newData.isBoolean()"
+          },
+          "createdByUnitId": {
+            ".validate": "newData.isString() && newData.val() == root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('unitId').val()"
+          }
+        }
+      },
+      "caseDetails": {
+        "$caseId": {
+          ".read": "(((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))) || ((auth != null && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/eventId').val()) && (root.child('marathon_ems_tracker_test').child('caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('unitId').val()).exists() || data.child('createdByUid').val() == auth.uid))",
+          ".write": "(((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) && newData.exists()) || ((auth != null && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/eventId').val()) && newData.exists() && ((root.child('marathon_ems_tracker_test').child('caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('unitId').val()).exists()) || (data.child('createdByUid').val() == auth.uid) || (!data.exists() && root.child('marathon_ems_tracker_test/publicSettings/caseCreationPaused').val() != true && newData.child('createdByUid').val() == auth.uid && newData.child('createdByUnitId').val() == root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('unitId').val())))",
+          "summary": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isString())"
+          },
+          "bibNumber": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isString())"
+          },
+          "triage": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isString())"
+          },
+          "hospitalTriageLevel": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isString())"
+          },
+          "latestVitalSign": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "!newData.exists() || newData.hasChildren()"
+          },
+          "transportDest": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isString())"
+          },
+          "transportDepartAt": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "hospitalArriveAt": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "arrivalCancelledAt": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "arrivalCancelledBy": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isString())"
+          },
+          "hospitalArriveLat": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "hospitalArriveLng": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "hospitalArriveBy": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isString())"
+          },
+          "arrivedAt": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "arrivedLat": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "arrivedLng": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "closedAt": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "closedBy": {
+            ".write": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".validate": "(!newData.exists() || newData.isString())"
+          },
+          "$other": {
+            ".validate": false
+          },
+          "mergedIntoCaseCode": {
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "legacyFields": {
+            ".validate": "newData.hasChildren()",
+            "$other": {
+              ".validate": true
+            }
+          },
+          "createdByUid": {
+            ".validate": "newData.isString()"
+          },
+          "createdByUnitId": {
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "createdBy": {
+            ".validate": "newData.isString()"
+          }
+        },
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))"
+      },
+      "caseAssignments": {
+        "$caseId": {
+          "$unitId": {
+            ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) || ((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)",
+            ".write": "(((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))) || (((auth != null && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/eventId').val()) && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId) && root.child('marathon_ems_tracker_test').child('caseDetails').child($caseId).child('createdByUid').val() == auth.uid && !data.exists() && newData.exists() && newData.child('unitId').val() == $unitId)",
+            "acknowledged": {
+              ".write": "(((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId) && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).exists() && newData.val() == true)",
+              ".validate": "newData.isBoolean()"
+            },
+            "acknowledgedAt": {
+              ".write": "(((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId) && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).exists())",
+              ".validate": "(!newData.exists() || newData.isNumber())"
+            },
+            "assignedAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "role": {
+              ".validate": "newData.isString()"
+            },
+            "$other": {
+              ".validate": false
+            },
+            "mergedFrom": {
+              ".validate": "!newData.exists() || newData.isString()"
+            },
+            "legacyFields": {
+              ".validate": "newData.hasChildren()",
+              "$other": {
+                ".validate": true
+              },
+              "status": {
+                ".write": "(auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId && root.child('marathon_ems_tracker_test/casePublicState').child($caseId).child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).exists()) && (root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/active').val() != false && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/status').val() != 'CANCELLED' && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/status').val() != 'REASSIGNED' && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/status').val() != 'ADMIN_RELEASED') && newData.val() == 'UNIT_CLOSED'",
+                ".validate": "!newData.exists() || newData.isString()"
+              },
+              "active": {
+                ".write": "(auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId && root.child('marathon_ems_tracker_test/casePublicState').child($caseId).child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).exists()) && (root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/active').val() != false && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/status').val() != 'CANCELLED' && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/status').val() != 'REASSIGNED' && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/status').val() != 'ADMIN_RELEASED') && newData.val() == false",
+                ".validate": "!newData.exists() || newData.isBoolean()"
+              },
+              "unitClosedByRider": {
+                ".write": "(auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId && root.child('marathon_ems_tracker_test/casePublicState').child($caseId).child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).exists()) && (root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/active').val() != false && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/status').val() != 'CANCELLED' && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/status').val() != 'REASSIGNED' && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/status').val() != 'ADMIN_RELEASED') && newData.val() == true",
+                ".validate": "!newData.exists() || newData.isBoolean()"
+              },
+              "unitClosedAt": {
+                ".write": "(auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId && root.child('marathon_ems_tracker_test/casePublicState').child($caseId).child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).exists()) && (root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/active').val() != false && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/status').val() != 'CANCELLED' && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/status').val() != 'REASSIGNED' && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child($unitId).child('legacyFields/status').val() != 'ADMIN_RELEASED') && newData.isNumber()",
+                ".validate": "!newData.exists() || newData.isNumber()"
+              }
+            },
+            "callsign": {
+              ".validate": "newData.isString()"
+            },
+            "unitId": {
+              ".validate": "newData.isString() && newData.val() == $unitId"
+            }
+          },
+          ".read": "(auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')"
+        },
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))"
+      },
+      "caseTimeline": {
+        "$caseId": {
+          "$timelineId": {
+            ".read": "(auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com') || ((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())",
+            ".write": "(((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) || ((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())) && !data.exists()",
+            ".validate": "newData.hasChildren(['time','actor','action']) && newData.child('time').isNumber() && newData.child('actor').isString() && newData.child('action').isString()",
+            "time": {
+              ".validate": "newData.isNumber()"
+            },
+            "actor": {
+              ".validate": "newData.isString() && ((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com') || newData.val() == root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('callsign').val())"
+            },
+            "action": {
+              ".validate": "newData.isString()"
+            },
+            "note": {
+              ".validate": "(!newData.exists() || newData.isString())"
+            },
+            "lat": {
+              ".validate": "(!newData.exists() || newData.isNumber())"
+            },
+            "lng": {
+              ".validate": "(!newData.exists() || newData.isNumber())"
+            },
+            "vitalSign": {
+              ".validate": "!newData.exists() || newData.hasChildren()"
+            },
+            "$other": {
+              ".validate": false
+            },
+            "legacyFields": {
+              ".validate": "newData.hasChildren()",
+              "$other": {
+                ".validate": true
+              }
+            }
+          },
+          ".read": "(auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com') || ((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').exists() && root.child('marathon_ems_tracker_test/caseAssignments').child($caseId).child(root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val()).exists())"
+        },
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))"
+      },
+      "dispatchesByUnit": {
+        "$unitId": {
+          ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) || ((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent').child('eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)",
+          "$dispatchId": {
+            ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+            "acknowledged": {
+              ".write": "(((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId) && root.child('marathon_ems_tracker_test/dispatchesByUnit').child($unitId).child($dispatchId).exists() && newData.val() == true)",
+              ".validate": "newData.isBoolean()"
+            },
+            "acknowledgedAt": {
+              ".write": "(((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val()) && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId) && root.child('marathon_ems_tracker_test/dispatchesByUnit').child($unitId).child($dispatchId).exists())",
+              ".validate": "(!newData.exists() || newData.isNumber())"
+            },
+            "dispatchId": {
+              ".validate": "newData.isString()"
+            },
+            "caseId": {
+              ".validate": "(!newData.exists() || newData.isString())"
+            },
+            "caseCode": {
+              ".validate": "(!newData.exists() || newData.isString())"
+            },
+            "targetCallsign": {
+              ".validate": "newData.isString()"
+            },
+            "message": {
+              ".validate": "(!newData.exists() || newData.isString())"
+            },
+            "timestamp": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            },
+            "transportDest": {
+              ".validate": "!newData.exists() || newData.isString()"
+            },
+            "targetLat": {
+              ".validate": "!newData.exists() || newData.isNumber()"
+            },
+            "targetLng": {
+              ".validate": "!newData.exists() || newData.isNumber()"
+            },
+            "reopenedAt": {
+              ".validate": "!newData.exists() || newData.isNumber()"
+            },
+            "legacyFields": {
+              ".validate": "newData.hasChildren()",
+              "$other": {
+                ".validate": true
+              }
+            }
+          }
+        },
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))"
+      },
+      "logs": {
+        "$logId": {
+          ".read": "(auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')",
+          ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com') || ((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val()) && !data.exists() && newData.child('uid').val() == auth.uid && newData.child('callsign').val() == root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('callsign').val()))",
+          ".validate": "newData.hasChildren(['uid','callsign','timestamp']) && newData.child('uid').isString() && newData.child('callsign').isString() && newData.child('timestamp').isNumber()",
+          "$other": {
+            ".validate": false
+          },
+          "uid": {
+            ".validate": "newData.isString() && (newData.val() == auth.uid || (auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))"
+          },
+          "deviceId": {
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "callsign": {
+            ".validate": "newData.isString() && ((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com') || newData.val() == root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('callsign').val())"
+          },
+          "personName": {
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "status": {
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "statusLabel": {
+            ".validate": "!newData.exists() || newData.isString()"
+          },
+          "note": {
+            ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 2000)"
+          },
+          "lat": {
+            ".validate": "!newData.exists() || newData.isNumber()"
+          },
+          "lng": {
+            ".validate": "!newData.exists() || newData.isNumber()"
+          },
+          "timestamp": {
+            ".validate": "newData.isNumber()"
+          },
+          "legacyFields": {
+            ".validate": "newData.hasChildren()",
+            "$other": {
+              ".validate": true
+            }
+          }
+        },
+        ".read": "(auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')"
+      },
+      "poisPublic": {
+        ".read": "((auth != null && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test/staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test/eventPublicState/activeEvent/eventId').val()) || (auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'board-login@heartpower-ems-p8-test.firebaseapp.com')) || (auth != null && auth.token.email == 'board-login@heartpower-ems-p8-test.firebaseapp.com')",
+        ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+        "$poiId": {
+          "type": {
+            ".validate": "newData.isString()"
+          },
+          "name": {
+            ".validate": "newData.isString()"
+          },
+          "lat": {
+            ".validate": "newData.isNumber()"
+          },
+          "lng": {
+            ".validate": "newData.isNumber()"
+          },
+          "createdAt": {
+            ".validate": "(!newData.exists() || newData.isNumber())"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "poisPrivate": {
+        "$poiId": {
+          ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+          ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))"
+        },
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))"
+      },
+      "boardPublicState": {
+        ".read": "(auth != null && auth.token.email == 'board-login@heartpower-ems-p8-test.firebaseapp.com') || ((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+        ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+        ".validate": "newData.hasChildren(['updatedAt','cases']) && newData.child('updatedAt').isNumber() && newData.child('cases').hasChildren()",
+        "updatedAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "cases": {
+          "$caseId": {
+            ".validate": "newData.hasChildren(['caseCode','status','createdAt']) && newData.child('caseCode').isString() && newData.child('status').isString() && newData.child('createdAt').isNumber()",
+            "caseCode": {
+              ".validate": "newData.isString()"
+            },
+            "status": {
+              ".validate": "newData.isString()"
+            },
+            "createdAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "assignmentCount": {
+              ".validate": "!newData.exists() || newData.isNumber()"
+            },
+            "mergedIntoCaseId": {
+              ".validate": "!newData.exists() || newData.isString()"
+            },
+            "isFalseAlarm": {
+              ".validate": "!newData.exists() || newData.isBoolean()"
+            },
+            "lat": {
+              ".validate": "!newData.exists() || newData.isNumber()"
+            },
+            "lng": {
+              ".validate": "!newData.exists() || newData.isNumber()"
+            },
+            "assignedUnits": {
+              ".validate": "!newData.exists() || newData.hasChildren()",
+              "$other": {
+                ".validate": "newData.isBoolean()"
+              }
+            },
+            "$other": {
+              ".validate": false
+            },
+            "summary": {
+              ".validate": "!newData.exists() || newData.isString()"
+            },
+            "bibNumber": {
+              ".validate": "!newData.exists() || newData.isString()"
+            },
+            "triage": {
+              ".validate": "!newData.exists() || newData.isString()"
+            },
+            "hospitalTriageLevel": {
+              ".validate": "!newData.exists() || newData.isString()"
+            },
+            "transportDest": {
+              ".validate": "!newData.exists() || newData.isString()"
+            },
+            "transportDepartAt": {
+              ".validate": "!newData.exists() || newData.isNumber()"
+            },
+            "hospitalArriveAt": {
+              ".validate": "!newData.exists() || newData.isNumber()"
+            },
+            "latestVitalSign": {
+              ".validate": "!newData.exists() || newData.hasChildren()",
+              "conscious": {
+                ".validate": "!newData.exists() || newData.isString()"
+              },
+              "bp": {
+                ".validate": "!newData.exists() || newData.isString() || newData.isNumber()"
+              },
+              "hr": {
+                ".validate": "!newData.exists() || newData.isString() || newData.isNumber()"
+              },
+              "spo2": {
+                ".validate": "!newData.exists() || newData.isString() || newData.isNumber()"
+              },
+              "rr": {
+                ".validate": "!newData.exists() || newData.isString() || newData.isNumber()"
+              },
+              "temp": {
+                ".validate": "!newData.exists() || newData.isString() || newData.isNumber()"
+              },
+              "bg": {
+                ".validate": "!newData.exists() || newData.isString() || newData.isNumber()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            },
+            "timeline": {
+              ".validate": "!newData.exists() || newData.hasChildren()",
+              "$eventId": {
+                ".validate": "newData.hasChildren(['time','action'])",
+                "time": {
+                  ".validate": "newData.isNumber()"
+                },
+                "action": {
+                  ".validate": "newData.isString()"
+                },
+                "note": {
+                  ".validate": "!newData.exists() || newData.isString()"
+                },
+                "$other": {
+                  ".validate": false
+                }
+              },
+              "$other": {
+                ".validate": false
+              }
+            },
+            "patientName": {
+              ".validate": "!newData.exists() || newData.isString()"
+            },
+            "patientAge": {
+              ".validate": "!newData.exists() || newData.isString() || newData.isNumber()"
+            },
+            "patientSex": {
+              ".validate": "!newData.exists() || newData.isString()"
+            },
+            "patientCondition": {
+              ".validate": "!newData.exists() || newData.isString()"
+            }
+          }
+        }
+      },
+      "meta": {
+        "lastResetAt": {
+          ".read": "auth != null",
+          ".write": "(auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')",
+          ".validate": "(!newData.exists() || newData.isNumber())"
+        },
+        "$other": {
+          ".read": "(auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')",
+          ".write": "(auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')"
+        },
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+        ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))"
+      },
+      "units": {
+        ".read": false,
+        ".write": false
+      },
+      "cases": {
+        ".read": false,
+        ".write": false
+      },
+      "dispatches": {
+        ".read": false,
+        ".write": false
+      },
+      "pois": {
+        ".read": false,
+        ".write": false
+      },
+      "legacyLogsArchive": {
+        ".read": "(auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')",
+        ".write": "(auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')"
+      },
+      "staffCases": {
+        "$unitId": {
+          ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) || ((auth != null && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/eventId').val()) && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId)",
+          "$caseId": {
+            ".write": "(((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))) || (((auth != null && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('status').val() == 'APPROVED' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('uid').val() == auth.uid && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').isNumber() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('expiresAt').val() > now && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/active').val() == true && root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/status').val() == 'ACTIVE' && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventDate').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/date').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventName').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/name').val() && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('eventId').val() == root.child('marathon_ems_tracker_test').child('eventPublicState/activeEvent/eventId').val()) && root.child('marathon_ems_tracker_test').child('staffAuthorizations').child(auth.uid).child('unitId').val() == $unitId) && root.child('marathon_ems_tracker_test').child('caseAssignments').child($caseId).child($unitId).exists() && newData.val() == true)",
+            ".validate": "newData.isBoolean()"
+          }
+        },
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))"
+      },
+      "rosterPrivate": {
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))"
+      },
+      "legacyArchive": {
+        ".read": "(auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')",
+        ".write": "(auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')",
+        "$archiveId": {
+          ".validate": "newData.hasChildren()"
+        }
+      },
+      "staffAccessReviewAudit": {
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+        "$uid": {
+          "$requestId": {
+            "$auditId": {
+              ".write": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com')) && !data.exists() && newData.exists()",
+              ".validate": "newData.hasChildren(['decision','reviewedAt','reviewedBy'])",
+              "decision": {
+                ".validate": "newData.isString()"
+              },
+              "reviewedAt": {
+                ".validate": "newData.isNumber()"
+              },
+              "reviewedBy": {
+                ".validate": "newData.isString()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          }
+        }
+      },
+      "staffDeviceAudit": {
+        ".read": "((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+        "$uid": {
+          ".read": "(auth != null && auth.uid == $uid) || ((auth != null && auth.token.email == 'dispatcher-login@heartpower-ems-p8-test.firebaseapp.com') || (auth != null && auth.token.email == 'super-admin-login@heartpower-ems-p8-test.firebaseapp.com'))",
+          ".write": "auth != null && auth.uid == $uid && newData.exists()",
+          ".validate": "newData.hasChildren(['uid','callsign','unitId','deviceId','deviceType','deviceModel','os','osVersion','browser','browserVersion','platform','architecture','bitness','userAgent','screenSize','language','timeZone','publicIp','ipSource','ipCapturedAt','firstSeenAt','firstLoginAt','lastLoginAt','lastActivityAt','updatedAt']) && newData.child('uid').val() == $uid",
+          "$other": {
+            ".validate": false
+          },
+          "uid": {
+            ".validate": "newData.isString() && newData.val() == $uid"
+          },
+          "callsign": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "unitId": {
+            ".validate": "newData.isString() && newData.val().length <= 80"
+          },
+          "deviceId": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "deviceType": {
+            ".validate": "newData.isString() && newData.val().length <= 32"
+          },
+          "deviceModel": {
+            ".validate": "newData.isString() && newData.val().length <= 120"
+          },
+          "os": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "osVersion": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "browser": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "browserVersion": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "platform": {
+            ".validate": "newData.isString() && newData.val().length <= 80"
+          },
+          "userAgent": {
+            ".validate": "newData.isString() && newData.val().length <= 1024"
+          },
+          "screenSize": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "language": {
+            ".validate": "newData.isString() && newData.val().length <= 24"
+          },
+          "timeZone": {
+            ".validate": "newData.isString() && newData.val().length <= 64"
+          },
+          "publicIp": {
+            ".validate": "newData.isString() && newData.val().length <= 64"
+          },
+          "ipSource": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "ipCapturedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "firstSeenAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "firstLoginAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "lastLoginAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "lastActivityAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "architecture": {
+            ".validate": "newData.isString() && newData.val().length <= 32"
+          },
+          "bitness": {
+            ".validate": "newData.isString() && newData.val().length <= 16"
+          }
+        }
+      }
+    }
+  }
+}

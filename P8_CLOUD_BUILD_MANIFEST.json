@@ -1,0 +1,71 @@
+{
+  "artifact": "EMS V3.5.0 DEV11.4.8 P8 Cloud Test Candidate",
+  "firebase_project_id": "heartpower-ems-p8-test",
+  "database_url": "https://heartpower-ems-p8-test-default-rtdb.asia-southeast1.firebasedatabase.app",
+  "database_root": "marathon_ems_tracker_test",
+  "validation": {
+    "inline_javascript_node_check": "passed",
+    "firebase_json_parse": "passed",
+    "firebaserc_json_parse": "passed",
+    "realtime_database_rules_json_parse": "passed",
+    "old_emulator_connection_code_removed": "passed",
+    "project_id_and_role_email_migration": "passed",
+    "realtime_database_rules_semantic_or_emulator_test": "not_performed",
+    "live_firebase_auth_rtdb_integration_test": "not_performed",
+    "database_rules_deployment_privacy_gate": "added: blocks deployment while board-login can read unitPublicState"
+  },
+  "known_limitations": [
+    "Board account currently has direct read permission to unitPublicState, which includes personnel location fields. UI masking alone is not a database privacy boundary. The Rules deployment script blocks deployment until this access is removed and location data is gated through boardPublicState.",
+    "Event passcode hash and some event preview metadata remain browser localStorage and do not automatically sync to other browsers.",
+    "Roster prototype remains browser localStorage and does not automatically sync to other browsers.",
+    "P8 Realtime Database Rules have not yet completed Emulator or live-cloud behavior tests.",
+    "Emergency rider accounts must be created individually in Firebase Authentication before use."
+  ],
+  "files": [
+    {
+      "path": ".firebaserc",
+      "size_bytes": 64,
+      "sha256": "685e1f7a1db0d393ab9e1c3e3a1cb106431750376bfe38bf5f90785b5dc2c3f6"
+    },
+    {
+      "path": ".github/README_部署流程.md",
+      "size_bytes": 880,
+      "sha256": "ecd90e9148b94a0a3e0b1e2345f2a1f97c2a01ae1a3267cf633c9f9c95b90089"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 236,
+      "sha256": "177d9483018142af963f9bb576f827c7e6607eea093d06467cae45bdc09eeefe"
+    },
+    {
+      "path": "README_P8_CLOUD_TEST_繁體中文.md",
+      "size_bytes": 8540,
+      "sha256": "05551f66ea91927b9b061c339cf434b5f86fc3bb9bb527ba688e5a31ebd3e370"
+    },
+    {
+      "path": "database.rules.json",
+      "size_bytes": 141319,
+      "sha256": "b341df56d8c445db74ed33e78870781a6aa9d8047e74a5b9e59d6e948023906d"
+    },
+    {
+      "path": "firebase.json",
+      "size_bytes": 405,
+      "sha256": "edd0e75a380085bb2194a1802626db7fd80245c8e721427d00fd90ad53533870"
+    },
+    {
+      "path": "public/index.html",
+      "size_bytes": 532767,
+      "sha256": "bf697d9688f471181b593f0c322f7ebdcd22f503eb59958a3ae2557d5a7fd181"
+    },
+    {
+      "path": "scripts/check-p8-cloud-package.ps1",
+      "size_bytes": 2159,
+      "sha256": "9d180d1019889ebdf1e2762e7d5d7ba85a55d248bf788b1e45e95090d3859836"
+    },
+    {
+      "path": "scripts/deploy-p8-database-rules.ps1",
+      "size_bytes": 2203,
+      "sha256": "e5814f1668413cac6c4581775ce05e97b584aa566afd6cb0ea00255abf9e738c"
+    }
+  ]
+}
